@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-tomcat
+  labels:
+    app: java-tomcat
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: java-tomcat
+  template:
+    metadata:
+      labels:
+        app: java-tomcat
+    spec:
+      containers:
+        - name: java-tomcat
+          image: madhurasr/java-tomcat
+          ports:
+            - containerPort: 8088
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8088
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8088
+            initialDelaySeconds: 30
+            periodSeconds: 10
