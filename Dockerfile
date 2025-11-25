@@ -19,6 +19,6 @@ WORKDIR /app
 COPY --from=build /app/target/dependency/webapp-runner.jar /app/webapp-runner.jar
 COPY --from=build /app/target/*.war /app/app.war
 
-EXPOSE 8088
+EXPOSE 8080
 
 CMD ["java", "-jar", "/app/webapp-runner.jar", "--port", "8088", "/app/app.war"]
