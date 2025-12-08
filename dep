@@ -1,0 +1,13 @@
+>> compile > git > <github url> > master > 
+  build steps: invoke top-level maven targets - maven version > Maven,
+    goals - clean validate complie > save and build
+
+>> codereview > git > <github url> > branch(ceck for brach main / master) > 
+  { while building pipleline > add triggers to build after other projects
+    are built - "compile," - check trigger only if the build is stable }
+> build steps: invoke top level maven targets - maven version > maven, 
+  goals - -P metrics pmd:pmd checkstyle:checkstyle findbugs:findbugs > 
+    Post build actions: record compiler warnings and static analysis results
+      -> tool PMD + checkstyle + findbugs > save and build
+
+>> test > git > <github url> > 
