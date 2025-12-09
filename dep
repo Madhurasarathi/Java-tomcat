@@ -1,4 +1,4 @@
->> compile > git > <github url> > master > 
+:>> compile > git > <github url> > master > 
   build steps: invoke top-level maven targets - maven version > Maven,
     goals - clean validate complie > save and build
 
@@ -10,4 +10,21 @@
     Post build actions: record compiler warnings and static analysis results
       -> tool PMD + checkstyle + findbugs > save and build
 
->> test > git > <github url> > 
+>> test > git > <github url> > branch(main or master) >
+ { while building pipleline > add triggers to build after other projects
+    are built - "codereview," - check trigger only if the build is stable }
+> > build steps: invoke top level maven targets - maven version > maven, 
+  goals - package > post build actions - deploy to war/ear to a container >
+war/ear files - **/*.war, contect path - maven, containers - tomact 9.x remote 
+and add credentials of tomcat with tomcat username and password > save and build
+
+>> docker > git > <github url> > branch(main or master) >
+ { while building pipleline > add triggers to build after other projects
+    are built - "codereview," - check trigger only if the build is stable }
+>> build steps: 1.execute shell - sudo docker rm -f javatommav
+sudo docker build . -f build/dockerfile -t javtommav:v1
+sudo docker run --name javatommav -it -d -p 9080:8080 javtommav:v1  OR
+2. Docker build and publish - repository name madhurasr/javmavtom, tag v1, 
+registry credentials docker credentials then execute docker command - 
+create container - image name:madhurasr/javmavtom:v1, container name javmavtom,
+advanced- port bindings - 9080:8080, start concatiner create and build
